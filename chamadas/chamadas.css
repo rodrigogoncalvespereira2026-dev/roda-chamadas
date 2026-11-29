@@ -1450,7 +1450,7 @@ body {
   border-color: #ff8f9a;
 }
 
-/* chamada cheia (até 15 do outro lado): bolhas mais pequenas e em filas, sem
+/* chamada cheia (até 19 do outro lado): bolhas mais pequenas e em filas, sem
    o arco — com tantas, o desvio vertical só criava uma confusão */
 .palco__satelites--muitos {
   gap: 8px;
@@ -3799,7 +3799,7 @@ body.mapaCheio .calls__panel {
   }
 }
 
-/* com muitos marcados (até 15) os círculos encolhem para caber sem empurrar
+/* com muitos marcados (até 19) os círculos encolhem para caber sem empurrar
    a roda para fora do ecrã */
 .calls__escolhidos--muitos {
   gap: 7px;

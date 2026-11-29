@@ -48,8 +48,8 @@ import "./chamadas.css";
  * A identidade é o herói: quem entra escolhe um, sem nome de pessoa nem senha.
  */
 
-/** Quantos heróis cabem numa chamada (o mesmo limite do servidor: 15 + você). */
-const ROOM_SIZE = 16;
+/** Quantos heróis cabem numa chamada (o mesmo limite do servidor: 19 + você). */
+const ROOM_SIZE = 20;
 /** Dois toques no mesmo círculo dentro deste tempo chamam os marcados. */
 const DUPLO_MS = 420;
 
