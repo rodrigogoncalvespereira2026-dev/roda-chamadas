@@ -44,6 +44,7 @@ export default function ThemeWheel({
   onSelect,
   onActivate,
   onToggle,
+  onGirar,
   label = "Temas",
 }) {
   /** Seleção múltipla: com `selectedIds`, todos os ids marcados ficam acesos. */
@@ -75,6 +76,40 @@ export default function ThemeWheel({
   }, []);
 
   useEffect(() => stopAnimation, [stopAnimation]);
+
+  /*
+    Avisa quem usa a roda quando ela está a girar. Não chega o arrasto: o
+    scroll do rato, as setas e o clique também giram a roda (com a transição
+    de 0,45 s do CSS). Por isso o sinal vem da rotação — arranca na primeira
+    mudança e cala-se 160 ms depois da última, quando a roda assentou.
+  */
+  const rotacaoAnteriorRef = useRef(rotation);
+  const paragemRef = useRef(null);
+
+  useEffect(() => {
+    if (!onGirar || rotacaoAnteriorRef.current === rotation) return undefined;
+
+    rotacaoAnteriorRef.current = rotation;
+    onGirar(true);
+
+    if (paragemRef.current) clearTimeout(paragemRef.current);
+    paragemRef.current = setTimeout(() => {
+      paragemRef.current = null;
+      onGirar(false);
+    }, 160);
+
+    return undefined;
+  }, [onGirar, rotation]);
+
+  /* Se a roda desaparecer a meio do giro, o som não pode ficar a tocar. */
+  useEffect(
+    () => () => {
+      if (paragemRef.current) clearTimeout(paragemRef.current);
+      paragemRef.current = null;
+      onGirar?.(false);
+    },
+    [onGirar]
+  );
 
   /* ----- medidas: o raio e o tamanho saem da largura do container ----- */
 

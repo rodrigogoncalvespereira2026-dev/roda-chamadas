@@ -14,6 +14,7 @@ import { CallSession } from "./calls";
 import { avisarChamada, cancelarAviso, foraDoEcra, prepararAvisos } from "./avisos";
 import { prepararPush } from "./push";
 import { acordarSom, pararToque, tocarToque } from "./som";
+import { pararLaco, tocarEfeito, tocarLaco } from "./efeitos";
 import { createRealtime } from "./realtime";
 import { readPosition } from "./geo";
 import { local, sessao } from "./armazem";
@@ -649,6 +650,7 @@ function CallsApp() {
     local.guardar("roda:hero", hero);
     sessao.guardar("roda:hero", hero);
     setIdentity({ hero });
+    tocarEfeito("abrir");
     rtRef.current.connect();
     rtRef.current.send("join", { hero, tab: TAB_ID });
   }, []);
@@ -744,6 +746,12 @@ function CallsApp() {
 
   const onWheelSelect = useCallback((theme) => setFocusHero(theme.id), []);
 
+  /* Enquanto a roda gira, o som do `roll` acompanha-a; ao parar, cala-se. */
+  const onWheelGirar = useCallback((aGirar) => {
+    if (aGirar) tocarLaco("girar");
+    else pararLaco();
+  }, []);
+
   const estadoDe = useCallback(
     (hero) => peopleRef.current.find((person) => person.hero === hero)?.status ?? "offline",
     []
@@ -826,6 +834,7 @@ function CallsApp() {
         return;
       }
 
+      tocarEfeito("marcar");
       setSelecionados((atual) =>
         atual.includes(theme.id)
           ? atual.filter((hero) => hero !== theme.id)
@@ -1033,6 +1042,7 @@ function CallsApp() {
               selectedIds={selecionados}
               onSelect={onWheelSelect}
               onToggle={onWheelToggle}
+              onGirar={onWheelGirar}
               label="Heróis"
             />
           </div>
